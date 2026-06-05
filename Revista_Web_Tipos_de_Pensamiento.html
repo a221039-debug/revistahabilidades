@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Los tipos de pensamiento - Revista Web</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Nunito:wght@300;400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html{
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --turquesa: #4a9b9b;
+            --turquesa-oscuro: #3a7a7a;
+            --turquesa-claro: #5abdbd;
+            --marron: #5c4033;
+            --beige: #e8dcc8;
+            --beige-claro: #f5efe6;
+            --naranja: #e86a3c;
+            --naranja-claro: #f08050;
+            --texto: #2c2c2c;
+            --texto-claro: #5a5a5a;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            color: var(--texto);
+            overflow-x: hidden;
+            background: var(--beige-claro);
+        }
+
+        /* ==================== TEXTURA DE FONDO ==================== */
+        .textured-bg {
+            background-color: var(--turquesa);
+            background-image: 
+                url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+            position: relative;
+        }
+
+        /* ==================== BORDE DE AJEDREZ ==================== */
+        .checker-border {
+            position: relative;
+        }
+        .checker-border::before,
+        .checker-border::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: repeating-conic-gradient(
+                var(--marron) 0% 25%,
+                var(--beige) 0% 50%
+            ) 0 0 / 40px 40px;
+            z-index: 10;
+    
+        }
+        .checker-border::before { top: 0; }
+        .checker-border::after { bottom: 0; }
+
+        .checker-border-right::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 0;
+            width: 40px;
+            background: repeating-conic-gradient(
+                var(--marron) 0% 25%,
+                var(--beige) 0% 50%
+            ) 0 0 / 40px 40px;
+            z-index: 10;
+        }
+
+        /* ==================== FLORES DECORATIVAS ==================== */
+        .flower {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            z-index: 5;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            pointer-events: auto;
+        }
+        .flower:hover {
+            transform: scale(1.5) rotate(10deg);
+            z-index: 100;
+        }
+        .flower img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.2));
+        }
+
+        /* ==================== PORTADA PARALLAX ==================== */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+            background: linear-gradient(180deg, #2c5f5f 0%, var(--turquesa-oscuro) 50%, var(--turquesa) 100%);
+            background-image: url("fondoazul.jpg");
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: -30%;
+            left:20%;
+            width: 120%;
+            height: 120%;
+            background-image: url("cabezaportada.png") ;
+            opacity: 0.15;
+            will-change: transform, opacity;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 40px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 900;
+            color: white;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.3);
+            opacity: 0;
+            transform: translateY(40px);
+            animation: fadeInUp 1s ease forwards 0.3s;
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.5rem);
+            color: var(--beige);
+            font-weight: 300;
+            line-height: 1.5;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards 0.6s;
+        }
+
+        .hero .editorial-badge {
+            display: inline-block;
+            background: var(--naranja);
+            color: white;
+            padding: 8px 24px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+            font-weight: 700;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s ease forwards 0.1s;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            animation: bounce 2s infinite;
+        }
+        .scroll-indicator span {
+            display: block;
+            width: 30px;
+            height: 50px;
+            border: 2px solid white;
+            border-radius: 15px;
+            position: relative;
+        }
+        .scroll-indicator span::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 10px;
+            background: white;
+            border-radius: 3px;
+            animation: scrollWheel 2s infinite;
+        }
+
+        /* ==================== SECCIONES GENERALES ==================== */
+        .section {
+            position: relative;
+            padding: 100px 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(60px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 700;
+            color: white;
+            margin-bottom: 40px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-content {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            position: relative;
+            z-index: 2;
+        }
+
+        .text-block {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--texto);
+            margin-bottom: 25px;
+        }
+
+        .text-block strong {
+            color: var(--turquesa-oscuro);
+            font-weight: 700;
+        }
+
+        /* ==================== QUIENES SOMOS ==================== */
+        .team-section {
+            background: var(--beige-claro);
+            padding: 100px 40px;
+            position: relative;
+        }
+        .team-section .section-title {
+            color: var(--turquesa-oscuro);
+            text-shadow: none;
+        }
+        .team-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .team-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        .team-names {
+            list-style: none;
+            margin-top: 20px;
+        }
+        .team-names li {
+            padding: 5px 0;
+            font-weight: 600;
+            color: var(--turquesa-oscuro);
+            font-size: 1.05rem;
+        }
+        .team-image {
+            text-align: center;
+        }
+        .team-image img {
+            max-width: 250px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .editorial-info {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid var(--turquesa);
+            font-size: 0.9rem;
+            color: var(--texto-claro);
+            font-style: italic;
+        }
+
+        /* ==================== ÍNDICE ==================== */
+        .index-section {
+            background-image: url("fondoazul.jpg");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            padding: 100px 40px;
+            position: relative;
+        }
+        .index-list {
+            list-style: none;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .index-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            font-size: 1.2rem;
+            color: black;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+        .index-list li:hover {
+            padding-left: 15px;
+            color: var(--beige);
+        }
+        .index-list li span:first-child {
+            font-weight: 600;
+        }
+        .index-list li span:last-child {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--beige);
+        }
+        a{
+            color: inherit;
+            text-decoration: none;
+        }
+        /* ==================== TIPOS DE PENSAMIENTO ==================== */
+        .thinking-section {
+            background-image: url("fondoazul.jpg");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            padding: 80px 20px;
+        }
+        .thinking-section .section-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .definition-box {
+            
+            background-image: url("fondoazul.jpg");
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            font-size: 1.15rem;
+            line-height: 1.7;
+            box-shadow: 0 8px 25px rgba(74,155,155,0.3);
+        }
+        .definition-box strong {
+            color: var(--beige);
+            font-size: 1.3rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .feature-card {
+            background: var(--beige-claro);
+            padding: 25px;
+            border-radius: 12px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .feature-card h4 {
+            color: var(--turquesa-oscuro);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        .feature-card p {
+            color: var(--texto-claro);
+            font-size: 0.95rem;
+        }
+
+        .example-box {
+            background: var(--marron);
+            color: var(--beige);
+            padding: 25px 30px;
+            border-radius: 12px;
+            margin: 30px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .example-box::before {
+            content: '💡';
+            font-size: 2rem;
+            position: absolute;
+            top: -5px;
+            right: 20px;
+            opacity: 0.3;
+        }
+        .example-box h4 {
+            color: var(--naranja-claro);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        .example-box p {
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .importance-box {
+            background: linear-gradient(135deg, #fff8e7, #fff3cd);
+            border-radius: 12px;
+            padding: 25px 30px;
+            margin-top: 20px;
+        }
+        .importance-box h4 {
+            color: var(--naranja);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        .importance-box p {
+            color: var(--marron);
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .section-image {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .section-image img {
+            max-width: 300px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: transform 0.4s ease;
+        }
+        .section-image img:hover {
+            transform: scale(1.05);
+        }
+
+        /* ==================== CONCLUSIÓN ==================== */
+        .conclusion-section {
+            background-image: url("fondoazul.jpg");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            padding: 100px 40px;
+            position: relative;
+            text-align: center;
+        }
+        .conclusion-section .section-content {
+            background: rgba(255,255,255,0.95);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .conclusion-section .text-block {
+            font-size: 1.2rem;
+            text-align: center;
+        }
+
+        /* ==================== FOOTER ==================== */
+        .footer-moza {
+            background: var(--marron);
+            color: var(--beige);
+            text-align: center;
+            padding: 60px 40px;
+            position: relative;
+        }
+        .footer-moza h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: white;
+            letter-spacing: 3px;
+        }
+        .footer-moza p {
+            font-size: 1rem;
+            opacity: 0.8;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .footer-moza .copyright {
+            margin-top: 20px;
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+
+        /* ==================== ANIMACIONES ==================== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        @keyframes scrollWheel {
+            0% { top: 8px; opacity: 1; }
+            100% { top: 20px; opacity: 0; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        .flower-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        .flower-float:nth-child(2n) {
+            animation-delay: 1s;
+            animation-duration: 7s;
+        }
+        .flower-float:nth-child(3n) {
+            animation-delay: 2s;
+            animation-duration: 5s;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 768px) {
+            .section { padding: 60px 20px; }
+            .section-content { padding: 30px; }
+            .team-content { grid-template-columns: 1fr; }
+            .features-grid { grid-template-columns: 1fr; }
+            .flower { width: 50px; height: 50px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==================== PORTADA PARALLAX ==================== -->
+<section class="hero" id="portada">
+    <div class="hero-bg" id="heroBg"></div>
+
+    <!-- Flores decorativas portada -->
+    <div class="flower flower-float" style="top: 10%; left: 5%;">
+        <img src="flor.png" alt="flor">
+    </div>
+    <div class="flower flower-float" style="top: 15%; right: 8%; animation-delay: 1.5s;">
+        <img src="flor.png" alt="flor">
+    </div>
+    <div class="flower flower-float" style="bottom: 20%; left: 10%; animation-delay: 0.5s;">
+        <img src="flor.png" alt="flor">
+    </div>
+    <div class="flower flower-float" style="bottom: 25%; right: 5%; animation-delay: 2s;">
+        <img src="flor.png" alt="flor">
+    </div>
+
+    <div class="hero-content">
+        <div class="editorial-badge">Editorial Cuervos • 2da Edición</div>
+        <h1>Los tipos de pensamiento</h1>
+        <p class="subtitle">Cómo utilizamos diferentes formas de pensar para resolver problemas, aprender y crear nuevas ideas.</p>
+    </div>
+
+    <div class="scroll-indicator">
+        <span></span>
+    </div>
+</section>
+
+<!-- ==================== ¿QUIÉNES SOMOS? ==================== -->
+<section class="team-section" id="quienes-somos">
+    <div class="flower" style="top: 30px; right: 60px;">
+        <img src="flor.png" alt="flor">
+    </div>
+    <div class="flower" style="bottom: 40px; left: 50px;">
+        <img src="flor.png" alt="flor">
+    </div>
+
+    <div class="section visible">
+        <h2 class="section-title">¿Quiénes somos?</h2>
+        <div class="team-content">
+            <div class="team-text">
+                <p class="text-block">Somos un equipo de alumnos del <strong>grupo 3E</strong> el cual tiene como tarea hacer una revista sobre los tipos de pensamiento.</p>
+                <p style="font-weight: 700; color: var(--turquesa-oscuro); margin-bottom: 10px;">El equipo está conformado por:</p>
+                <ul class="team-names">
+                    <li>Cortez Nicolas</li>
+                    <li>Molina Emmanuel</li>
+                    <li>Montiel Benjamin</li>
+                    <li>Navarro Victor</li>
+                    <li>Salvador Daniel</li>
+                    <li>Pineda Manuel</li>
+                    <li>Torres Armando</li>
+                </ul>
+                <div class="editorial-info">
+                    <p>Moza (2026). "Los tipos de pensamiento y su importancia en la vida diaria". Editorial cuervos 2da edición.</p>
+                    <p style="margin-top: 8px;">Derechos reservados.</p>
+                    <p>En colaboración con: <strong>MoZa Dev studios</strong></p>
+                </div>
+            </div>
+            <div class="team-image">
+                <img src="cuevo.png" alt="Cuervo Editorial">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== ÍNDICE ==================== -->
+<section class="index-section checker-border" id="indice">
+    <div class="flower" style="top: 60px; left: 8%;">
+        <img src="flor.png" alt="flor">
+    </div>
+    <div class="flower" style="top: 100px; right: 10%;">
+        <img src="flor.png" alt="flor">
+    </div>
+    <div class="flower" style="bottom: 60px; left: 15%;">
+        <img src="flor.png" alt="flor">
+    </div>
+    <div class="flower" style="bottom: 80px; right: 8%;">
+        <img src="flor.png" alt="flor">
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">Índice</h2>
+        <div class="section-content" style="padding: 40px;">
+            <ul class="index-list">
+                <li><span><a href="#concreto">1. Pensamiento Concreto</a></span><span>01</span></li>
+                <li><span><a href="#logico">2. Pensamiento Lógico</a></span><span>02</span></li>
+                <li><span><a href="#inferencial">3. Pensamiento Inferencial</a></span><span>03</span></li>
+                <li><span><a href="#critico">4. Pensamiento Crítico</a></span><span>04</span></li>
+                <li><span><a href="#analogico">5. Pensamiento Analógico</a></span><span>05</span></li>
+                <li><span><a href="#creativo">6. Pensamiento Creativo</a></span><span>06</span></li>
+                <li><span><a href="#vertical">7. Pensamiento Vertical</a></span><span>07</span></li>
+                <li><span><a href="#lateral">8. Pensamiento Lateral</a></span><span>08</span></li>
+                <li><span><a href="#holistico">9. Pensamiento Holístico</a></span><span>09</span></li>
+                <li><span><a href="#conclusion">Conclusión</a></span><span>10</span></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== 1. PENSAMIENTO CONCRETO ==================== -->
+<section class="thinking-section textured-bg" id="concreto">
+    <div class="flower" style="top: 50px; right: 5%;">
+       <img src="flor.png" alt="flor">
+    </div>
+    <div class="flower" style="bottom: 100px; left: 3%;">
+       <img src="flor.png" alt="flor">
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">1. Pensamiento Concreto</h2>
+        <div class="section-content">
+            <div class="definition-box">
+                <strong>¿Qué es?</strong>
+                Es la capacidad de comprender y analizar situaciones basándose en hechos reales, observables y experiencias directas.
+            </div>
+
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--turquesa-oscuro); margin-bottom: 20px;">Características</h3>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4>Tangible</h4>
+                    <p>Se enfoca en lo tangible y real.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Verificable</h4>
+                    <p>Utiliza información que puede verse o comprobarse.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Práctico</h4>
+                    <p>Es común en niños y en tareas prácticas.</p>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>Ejemplo</h4>
+                <p>Seguir paso a paso las instrucciones para armar un mueble.</p>
+            </div>
+
+            <div class="importance-box">
+                <h4>Importancia</h4>
+                <p>Permite resolver problemas cotidianos de manera práctica y eficiente.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== 2. PENSAMIENTO LÓGICO ==================== -->
+<section class="thinking-section" style="background: var(--beige-claro);" id="logico">
+    <div class="flower" style="top: 40px; left: 8%;">
+     <img src="flor.png" alt="flor">
+    </div>
+    <div class="flower" style="bottom: 60px; right: 6%;">
+       <img src="flor.png" alt="flor">
+    </div>
+
+    <div class="section">
+        <h2 class="section-title" style="color: var(--turquesa-oscuro); text-shadow: none;">2. Pensamiento Lógico</h2>
+        <div class="section-content">
+            <div class="definition-box">
+                <strong>¿Qué es?</strong>
+                Es la capacidad de razonar de forma ordenada siguiendo reglas y relaciones entre ideas para llegar a conclusiones válidas.
+            </div>
+
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--turquesa-oscuro); margin-bottom: 20px;">Características</h3>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4> Secuencia</h4>
+                    <p>Sigue una secuencia lógica.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Causa y Efecto</h4>
+                    <p>Analiza causas y efectos.</p>
+                </div>
+                <div class="feature-card">
+                    <h4> Coherencia</h4>
+                    <p>Busca coherencia.</p>
+                </div>
+            </div>
+
+            <div class="section-image">
+                <img src="revista_web_images/3_Flat_Design_Roots_Tree_PowerPoint.png" alt="Pensamiento lógico">
+            </div>
+
+            <div class="example-box">
+                <h4>Ejemplo</h4>
+                <p>Resolver un problema matemático utilizando fórmulas.</p>
+            </div>
+
+            <div class="importance-box">
+                <h4> Importancia</h4>
+                <p>Ayuda a tomar decisiones fundamentadas y resolver problemas complejos.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== 3. PENSAMIENTO INFERENCIAL ==================== -->
+<section class="thinking-section textured-bg" id="inferencial">
+    <div class="flower" style="top: 60px; left: 5%;">
+ <img src="flor.png" alt="flor">
+    </div>
+    <div class="flower" style="bottom: 80px; right: 8%;">
+   <img src="flor.png" alt="flor">
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">3. Pensamiento Inferencial</h2>
+        <div class="section-content">
+            <div class="definition-box">
+                <strong>¿Qué es?</strong>
+                Consiste en obtener conclusiones a partir de información disponible aunque no esté expresada de forma directa.
+            </div>
+
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--turquesa-oscuro); margin-bottom: 20px;">Características</h3>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4> Pistas</h4>
+                    <p>Interpreta pistas.</p>
+                </div>
+                <div class="feature-card">
+                    <h4> Relaciones</h4>
+                    <p>Relaciona información.</p>
+                </div>
+                <div class="feature-card">
+                    <h4> Conclusiones</h4>
+                    <p>Formula conclusiones probables.</p>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>Ejemplo</h4>
+                <p>Ver nubes oscuras y deducir que probablemente lloverá.</p>
+            </div>
+
+            <div class="importance-box">
+                <h4> Importancia</h4>
+                <p>Permite comprender situaciones cuando no se tiene toda la información.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== 4. PENSAMIENTO CRÍTICO ==================== -->
+<section class="thinking-section" style="background: var(--beige-claro);" id="critico">
+    <div class="flower" style="top: 30px; right: 10%;">
+     <img src="flor.png" alt="flor">
+    </div>
+    <div class="flower" style="bottom: 50px; left: 7%;">
+     <img src="flor.png" alt="flor">
+    </div>
+
+    <div class="section">
+        <h2 class="section-title" style="color: var(--turquesa-oscuro); text-shadow: none;">4. Pensamiento Crítico</h2>
+        <div class="section-content">
+            <div class="definition-box">
+                <strong>¿Qué es?</strong>
+                Es la habilidad de analizar, evaluar y cuestionar información antes de aceptarla como verdadera.
+            </div>
+
+            <div class="section-image">
+                <img src="revista_web_images/2_Critical_Thinking_concept_Flat_vector.png" alt="Pensamiento crítico">
+            </div>
+
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--turquesa-oscuro); margin-bottom: 20px;">Características</h3>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4> Cuestiona</h4>
+                    <p>Cuestiona argumentos.</p>
+                </div>
+                <div class="feature-card">
+                    <h4> Evidencias</h4>
+                    <p>Busca evidencias.</p>
+                </div>
+                <div class="feature-card">
+                    <h4> Objetividad</h4>
+                    <p>Evita prejuicios.</p>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>Ejemplo</h4>
+                <p>Verificar una noticia en varias fuentes antes de compartirla.</p>
+            </div>
+
+            <div class="importance-box">
+                <h4> Importancia</h4>
+                <p>Ayuda a tomar decisiones informadas y evitar la desinformación.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== 5. PENSAMIENTO ANALÓGICO ==================== -->
+<section class="thinking-section textured-bg" id="analogico">
+    <div class="flower" style="top: 50px; right: 6%;">
+   <img src="flor.png" alt="flor">
+    </div>
+    <div class="flower" style="bottom: 70px; left: 5%;">
+   <img src="flor.png" alt="flor">
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">5. Pensamiento Analógico</h2>
+        <div class="section-content">
+            <div class="definition-box">
+                <strong>¿Qué es?</strong>
+                Permite comprender algo nuevo comparándolo con algo conocido.
+            </div>
+
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--turquesa-oscuro); margin-bottom: 20px;">Características</h3>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4>Comparaciones</h4>
+                    <p>Utiliza comparaciones.</p>
+                </div>
+                <div class="feature-card">
+                    <h4> Similitudes</h4>
+                    <p>Encuentra similitudes.</p>
+                </div>
+                <div class="feature-card">
+                    <h4> Aprendizaje</h4>
+                    <p>Facilita el aprendizaje.</p>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>Ejemplo</h4>
+                <p>Comparar el funcionamiento del corazón con una bomba de agua.</p>
+            </div>
+
+            <div class="importance-box">
+                <h4>Importancia</h4>
+                <p>Ayuda a explicar conceptos complejos de forma sencilla.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== 6. PENSAMIENTO CREATIVO ==================== -->
+<section class="thinking-section" style="background: var(--beige-claro);" id="creativo">
+    <div class="flower" style="top: 40px; left: 10%;">
+ <img src="flor.png" alt="flor">
+    </div>
+    <div class="flower" style="bottom: 60px; right: 7%;">
+    <img src="flor.png" alt="flor">
+    </div>
+
+    <div class="section">
+        <h2 class="section-title" style="color: var(--turquesa-oscuro); text-shadow: none;">6. Pensamiento Creativo</h2>
+        <div class="section-content">
+            <div class="definition-box">
+                <strong>¿Qué es?</strong>
+                Es la capacidad de generar ideas originales e innovadoras.
+            </div>
+
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--turquesa-oscuro); margin-bottom: 20px;">Características</h3>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4> Soluciones</h4>
+                    <p>Produce nuevas soluciones.</p>
+                </div>
+                <div class="feature-card">
+                    <h4> Rompe Esquemas</h4>
+                    <p>Rompe esquemas tradicionales.</p>
+                </div>
+                <div class="feature-card">
+                    <h4> Innovación</h4>
+                    <p>Favorece la innovación.</p>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>Ejemplo</h4>
+                <p>Diseñar una aplicación para resolver un problema cotidiano.</p>
+            </div>
+
+            <div class="importance-box">
+                <h4> Importancia</h4>
+                <p>Impulsa el progreso científico, tecnológico y artístico.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== 7. PENSAMIENTO VERTICAL ==================== -->
+<section class="thinking-section textured-bg" id="vertical">
+    <div class="flower" style="top: 60px; left: 6%;">
+    <img src="flor.png" alt="flor">
+    </div>
+    <div class="flower" style="bottom: 90px; right: 5%;">
+     <img src="flor.png" alt="flor">
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">7. Pensamiento Vertical</h2>
+        <div class="section-content">
+            <div class="definition-box">
+                <strong>¿Qué es?</strong>
+                Es un pensamiento secuencial que busca una solución siguiendo pasos lógicos y ordenados.
+            </div>
+
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--turquesa-oscuro); margin-bottom: 20px;">Características</h3>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4> Paso a Paso</h4>
+                    <p>Analiza paso a paso.</p>
+                </div>
+                <div class="feature-card">
+                    <h4> Una Solución</h4>
+                    <p>Busca una única solución correcta.</p>
+                </div>
+                <div class="feature-card">
+                    <h4> Sistemático</h4>
+                    <p>Es sistemático.</p>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>Ejemplo</h4>
+                <p>Resolver una ecuación matemática siguiendo un procedimiento.</p>
+            </div>
+
+            <div class="importance-box">
+                <h4> Importancia</h4>
+                <p>Permite resolver problemas de manera precisa.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== 8. PENSAMIENTO LATERAL ==================== -->
+<section class="thinking-section" style="background: var(--beige-claro);" id="lateral">
+    <div class="flower" style="top: 30px; right: 8%;">
+        <img src="flor.png" alt="flor">
+    </div>
+    <div class="flower" style="bottom: 50px; left: 9%;">
+       <img src="flor.png" alt="flor">
+    </div>
+
+    <div class="section">
+        <h2 class="section-title" style="color: var(--turquesa-oscuro); text-shadow: none;">8. Pensamiento Lateral</h2>
+        <div class="section-content">
+            <div class="definition-box">
+                <strong>¿Qué es?</strong>
+                Consiste en buscar soluciones desde perspectivas diferentes y poco convencionales.
+            </div>
+
+            <div class="section-image">
+                <img src="revista_web_images/1_95_641_Person_Looking_Painting_Royalty.png" alt="Pensamiento lateral">
+            </div>
+
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--turquesa-oscuro); margin-bottom: 20px;">Características</h3>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4> Rompe Patrones</h4>
+                    <p>Rompe patrones.</p>
+                </div>
+                <div class="feature-card">
+                    <h4> Alternativas</h4>
+                    <p>Explora alternativas.</p>
+                </div>
+                <div class="feature-card">
+                    <h4> Innovación</h4>
+                    <p>Fomenta la innovación.</p>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>Ejemplo</h4>
+                <p>Utilizar un clip como herramienta para abrir una bandeja SIM.</p>
+            </div>
+
+            <div class="importance-box">
+                <h4> Importancia</h4>
+                <p>Ayuda a encontrar soluciones creativas a problemas difíciles.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== 9. PENSAMIENTO HOLÍSTICO ==================== -->
+<section class="thinking-section textured-bg" id="holistico">
+    <div class="flower" style="top: 50px; right: 7%;">
+        <img src="flor.png" alt="flor">
+    </div>
+    <div class="flower" style="bottom: 70px; left: 5%;">
+        <img src="flor.png" alt="flor">
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">9. Pensamiento Holístico</h2>
+        <div class="section-content">
+            <div class="definition-box">
+                <strong>¿Qué es?</strong>
+                Es la capacidad de analizar una situación considerando todas sus partes y cómo se relacionan entre sí.
+            </div>
+
+            <div class="section-image">
+                <img src="revista_web_images/4_Flat_minimalistic_design_Panorama.png" alt="Pensamiento holístico">
+            </div>
+
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--turquesa-oscuro); margin-bottom: 20px;">Características</h3>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4>Panorama Completo</h4>
+                    <p>Observa el panorama completo.</p>
+                </div>
+                <div class="feature-card">
+                    <h4> Perspectivas</h4>
+                    <p>Integra diferentes perspectivas.</p>
+                </div>
+                <div class="feature-card">
+                    <h4> Relaciones</h4>
+                    <p>Considera relaciones e impactos.</p>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>Ejemplo</h4>
+                <p>Analizar un ecosistema considerando animales, plantas, clima y seres humanos.</p>
+            </div>
+
+            <div class="importance-box">
+                <h4> Importancia</h4>
+                <p>Permite comprender problemas complejos de manera integral.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== CONCLUSIÓN ==================== -->
+<section class="conclusion-section checker-border" id="conclusion">
+    <div class="flower" style="top: 60px; left: 10%;">
+        <img src="flor.png" alt="flor">
+    </div>
+    <div class="flower" style="top: 80px; right: 8%;">
+        <img src="flor.png" alt="flor">
+    </div>
+    <div class="flower" style="bottom: 100px; left: 15%;">
+        <img src="flor.png" alt="flor">
+    </div>
+    <div class="flower" style="bottom: 120px; right: 10%;">
+        <img src="flor.png" alt="flor">
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">Conclusión</h2>
+        <div class="section-content">
+            <p class="text-block">
+                Los diferentes tipos de pensamiento son herramientas que utilizamos para comprender el mundo, resolver problemas y tomar decisiones. Cada uno cumple una función específica y, en conjunto, nos ayudan a desarrollar una visión más completa de la realidad.
+            </p>
+            <div class="section-image">
+                <img src="revista_web_images/9_People_are_thinking_in_a_simple_flat.png" alt="Conclusión" style="max-width: 250px;">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== FOOTER MOZA COMPORATION ==================== -->
+<footer class="footer-moza" id="moza">
+    <div class="flower" style="top: 20px; left: 5%;">
+        <img src="flor.png" alt="flor">
+    </div>
+    <div class="flower" style="top: 30px; right: 8%;">
+       <img src="flor.png" alt="flor">
+    </div>
+    <div class="flower" style="bottom: 20px; left: 10%;">
+        <img src="flor.png" alt="flor">
+    </div>
+    <div class="flower" style="bottom: 15px; right: 5%;">
+        <img src="flor.png" alt="flor">
+    </div>
+
+    <h2>MoZa comporation</h2>
+    <p>Revista Digital • 2026</p>
+    <p class="copyright">© Todos los derechos reservados. Editorial Cuervos 2da Edición.</p>
+</footer>
+
+<!-- ==================== SCRIPTS ==================== -->
+<script>
+    // ===== PARALLAX SCROLL EN PORTADA =====
+    const heroBg = document.getElementById('heroBg');
+    const hero = document.getElementById('portada');
+
+    window.addEventListener('scroll', () => {
+        const scrollY = window.scrollY;
+        const heroHeight = hero.offsetHeight;
+
+        if (scrollY <= heroHeight) {
+            const progress = scrollY / heroHeight;
+            const scale = 1 + (progress * 0.5);
+            const opacity = 1 - (progress * 1.5);
+
+            heroBg.style.transform = `scale(${scale})`;
+            heroBg.style.opacity = Math.max(0, opacity);
+        }
+    });
+
+    // ===== FADE IN/OUT PARA TODAS LAS SECCIONES =====
+    const sections = document.querySelectorAll('.section');
+
+    const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.15
+    };
+
+    const sectionObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            } else {
+                entry.target.classList.remove('visible');
+            }
+        });
+    }, observerOptions);
+
+    sections.forEach(section => {
+        sectionObserver.observe(section);
+    });
+
+    // ===== ANIMACIÓN DE ENTRADA PARA TEXTOS DENTRO DE SECCIONES =====
+    const textElements = document.querySelectorAll('.text-block, .feature-card, .example-box, .importance-box, .definition-box');
+
+    const textObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }, index * 100);
+            }
+        });
+    }, { threshold: 0.1 });
+
+    textElements.forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        textObserver.observe(el);
+    });
+
+    // ===== ANIMACIÓN DE ENTRADA PARA IMÁGENES =====
+    const images = document.querySelectorAll('.section-image img, .team-image img');
+
+    const imageObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'scale(1)';
+            }
+        });
+    }, { threshold: 0.1 });
+
+    images.forEach(img => {
+        img.style.opacity = '0';
+        img.style.transform = 'scale(0.8)';
+        img.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+        imageObserver.observe(img);
+    });
+
+    // ===== ANIMACIÓN DE ENTRADA PARA ÍNDICE =====
+    const indexItems = document.querySelectorAll('.index-list li');
+
+    const indexObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateX(0)';
+                }, index * 80);
+            }
+        });
+    }, { threshold: 0.1 });
+
+    indexItems.forEach(item => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateX(-30px)';
+        item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        indexObserver.observe(item);
+    });
+</script>
+
+</body>
+</html>
